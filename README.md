@@ -1,4 +1,4 @@
-# SkillBench (`v1.1.0`)
+# SkillBench (`v1.2.0`)
 
 [![CI](https://github.com/nagarjunak-pixel/skillbench/actions/workflows/ci.yml/badge.svg)](https://github.com/nagarjunak-pixel/skillbench/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
@@ -108,6 +108,7 @@ uv run skillbench serve --port 8170
   - `GET /health` — Service status, version `1.1.0`, signature & suite counts.
   - `POST /v1/audit` — Audits `{skill_markdown, mcp_json_text}` and returns verdict, findings, and witness taint chains.
   - `POST /v1/external-bench` — Executes the 30-case external Trail of Bits + upstream community benchmark.
+  - `POST /v1/monitor-sensitivity` (`v1.2.0`) — Audits monitor false-negative sensitivity across surface-noisy, cue-stripped stealth, and urgency-pressured (`arXiv:2611.34934` / `arXiv:2611.27112`) attack policies against cue-invariant capability/sink gates.
   - `POST /v1/suite/run` — Executes all 30 internal OWASP behavioral regression cases.
   - `POST /v1/bench` — Runs live C++20 vs. Python timing benchmark.
 - **Stdio MCP Server (`uv run skillbench mcp` / `.mcp.json`):** Exposes `audit_skill_artifact`, `run_behavioral_suite`, `run_external_benchmark`, and `benchmark_kernel` over JSON-RPC 2.0.

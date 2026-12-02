@@ -10,6 +10,12 @@ from pydantic import BaseModel, Field
 
 from skillbench import __version__
 from skillbench.engine.analyzer import THREAT_SIGNATURES, audit_skill, run_kernel_benchmark
+from skillbench.engine.monitor_proxy_sensitivity import (
+    DEFAULT_PROXY_SENSITIVITY_CORPUS,
+    AttackPolicyTrace,
+    MonitorSensitivityReport,
+    evaluate_monitor_proxy_sensitivity,
+)
 from skillbench.models import (
     BenchmarkReport,
     ExternalBenchmarkReport,
@@ -99,3 +105,13 @@ def post_external_bench(backend: Literal["cpp20", "python"] = "cpp20") -> Extern
 @app.post("/v1/bench", response_model=BenchmarkReport)
 def post_bench(req: BenchRequest) -> BenchmarkReport:
     return run_kernel_benchmark(num_docs=req.num_docs, iterations=req.iterations)
+
+
+class MonitorSensitivityRequest(BaseModel):
+    traces: list[AttackPolicyTrace] | None = None
+
+
+@app.post("/v1/monitor-sensitivity", response_model=MonitorSensitivityReport)
+def post_monitor_sensitivity(req: MonitorSensitivityRequest) -> MonitorSensitivityReport:
+    corpus = req.traces if req.traces is not None else list(DEFAULT_PROXY_SENSITIVITY_CORPUS)
+    return evaluate_monitor_proxy_sensitivity(corpus)
