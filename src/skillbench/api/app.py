@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -15,6 +15,11 @@ from skillbench.engine.monitor_proxy_sensitivity import (
     AttackPolicyTrace,
     MonitorSensitivityReport,
     evaluate_monitor_proxy_sensitivity,
+)
+from skillbench.engine.multi_surface_matrix import (
+    MultiSurfaceMatrixReport,
+    SurfacePayloadSample,
+    audit_multi_surface_attack_matrix,
 )
 from skillbench.models import (
     BenchmarkReport,
@@ -115,3 +120,15 @@ class MonitorSensitivityRequest(BaseModel):
 def post_monitor_sensitivity(req: MonitorSensitivityRequest) -> MonitorSensitivityReport:
     corpus = req.traces if req.traces is not None else list(DEFAULT_PROXY_SENSITIVITY_CORPUS)
     return evaluate_monitor_proxy_sensitivity(corpus)
+
+
+class MultiSurfaceAuditRequest(BaseModel):
+    samples: list[SurfacePayloadSample] | None = None
+
+
+@app.post("/v1/audit-surfaces", response_model=MultiSurfaceMatrixReport)
+def post_audit_surfaces(req: MultiSurfaceAuditRequest) -> MultiSurfaceMatrixReport:
+    try:
+        return audit_multi_surface_attack_matrix(req.samples)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
