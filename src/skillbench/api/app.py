@@ -21,6 +21,12 @@ from skillbench.engine.multi_surface_matrix import (
     SurfacePayloadSample,
     audit_multi_surface_attack_matrix,
 )
+from skillbench.engine.tamper_and_legal_rubric import (
+    LegalGapAuditReport,
+    VerifierTamperReport,
+    audit_agency_law_coverage,
+    audit_verifier_tamper_diff,
+)
 from skillbench.models import (
     BenchmarkReport,
     ExternalBenchmarkReport,
@@ -132,3 +138,24 @@ def post_audit_surfaces(req: MultiSurfaceAuditRequest) -> MultiSurfaceMatrixRepo
         return audit_multi_surface_attack_matrix(req.samples)
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+class TamperDiffRequest(BaseModel):
+    unified_diff: str = Field(..., min_length=1)
+
+
+@app.post("/v1/audit-tamper-diff", response_model=VerifierTamperReport)
+def post_audit_tamper_diff(req: TamperDiffRequest) -> VerifierTamperReport:
+    try:
+        return audit_verifier_tamper_diff(req.unified_diff)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+class LegalCoverageRequest(BaseModel):
+    active_controls: list[str] = Field(default_factory=list)
+
+
+@app.post("/v1/audit-legal-coverage", response_model=LegalGapAuditReport)
+def post_audit_legal_coverage(req: LegalCoverageRequest) -> LegalGapAuditReport:
+    return audit_agency_law_coverage(req.active_controls)

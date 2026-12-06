@@ -1,4 +1,4 @@
-# SkillBench (`v1.3.0`)
+# SkillBench (`v1.4.0`)
 
 [![CI](https://github.com/nagarjunak-pixel/skillbench/actions/workflows/ci.yml/badge.svg)](https://github.com/nagarjunak-pixel/skillbench/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
@@ -108,6 +108,7 @@ uv run skillbench serve --port 8170
   - `GET /health` — Service status, version `1.1.0`, signature & suite counts.
   - `POST /v1/audit` — Audits `{skill_markdown, mcp_json_text}` and returns verdict, findings, and witness taint chains.
   - `POST /v1/external-bench` — Executes the 30-case external Trail of Bits + upstream community benchmark.
+  - `POST /v1/audit-tamper-diff` & `POST /v1/audit-legal-coverage` (`v1.4.0`) — Audits unified PR diffs for coding-agent test-weakening / CI coverage lowering (`TMin` Rule `7.5`, `arXiv:2612.04874`), and maps active application-code controls against the `52`-proposition incident matrix to close all `39` operational/fiduciary/privacy gaps missed by threat-named prompt guardrails (`arXiv:2612.06023`).
   - `POST /v1/audit-surfaces` (`v1.3.0`) — Evaluates normalized static injection/exfiltration rules uniformly across all `9` enterprise agent ingress surfaces (`user_msg`, `system_meta`, `rag_chunk`, `mcp_tool_stdout`, `env_var`, `file_diff`, `memory_store`, `peer_handoff`, `webhook_payload`, `arXiv:2612.04309`), quantifying ASR reduction over chat-only perimeter filters.
   - `POST /v1/monitor-sensitivity` (`v1.2.0`) — Audits monitor false-negative sensitivity across surface-noisy, cue-stripped stealth, and urgency-pressured (`arXiv:2611.34934` / `arXiv:2611.27112`) attack policies against cue-invariant capability/sink gates.
   - `POST /v1/suite/run` — Executes all 30 internal OWASP behavioral regression cases.
